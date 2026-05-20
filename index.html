@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryan & Priya — You're Invited ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cinzel+Decorative:wght@400;700&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ivory:  #faf6ef;
+  --ivory2: #f3ece0;
+  --ivory3: #e8dece;
+  --gold:   #c9943a;
+  --gold2:  #e8b85a;
+  --gold3:  #f5d48a;
+  --red:    #8b1a1a;
+  --red2:   #a52020;
+  --green:  #2d5a27;
+  --green2: #3d7a35;
+  --brown:  #4a2c14;
+  --muted:  #8a7060;
+  --dim:    #d8cebc;
+  --serif:  'Cormorant Garamond',Georgia,serif;
+  --deco:   'Cinzel Decorative',serif;
+  --hand:   'Dancing Script',cursive;
+  --body:   'DM Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ivory);
+  color:var(--brown);
+  font-family:var(--body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* ── FLOATING PETALS ── */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{
+  position:absolute;
+  font-size:18px;
+  opacity:0;
+  animation:petal-fall linear infinite;
+}
+@keyframes petal-fall{
+  0%{opacity:0;transform:translateY(-20px) rotate(0deg) scale(.8)}
+  10%{opacity:.7}
+  90%{opacity:.4}
+  100%{opacity:0;transform:translateY(105vh) rotate(720deg) scale(.5)}
+}
+
+/* ── ENVELOPE SCREEN ── */
+.envelope-screen{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--red) 0%,#5a0f0f 100%);
+  z-index:100;
+  transition:opacity .8s ease,visibility .8s;
+  cursor:pointer;
+}
+
+.envelope-screen.open{
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+
+/* Envelope CSS */
+.envelope-wrap{
+  position:relative;
+  width:min(340px,82vw);
+  animation:env-float 3s ease-in-out infinite;
+}
+@keyframes env-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.envelope{
+  width:100%;
+  position:relative;
+}
+
+/* Envelope body */
+.env-body{
+  width:100%;
+  padding-top:62%;
+  background:linear-gradient(160deg,#c8a870 0%,#b8955a 40%,#a07840 100%);
+  border-radius:4px;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.1);
+  overflow:hidden;
+}
+
+/* Wax seal */
+.wax-seal{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:70px;height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,var(--red2),var(--red));
+  box-shadow:0 4px 16px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  z-index:2;
+  animation:seal-pulse 3s ease-in-out infinite;
+}
+@keyframes seal-pulse{
+  0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 0 0 rgba(139,26,26,.4)}
+  50%{box-shadow:0 4px 16px rgba(0,0,0,.4),0 0 0 12px rgba(139,26,26,0)}
+}
+
+/* Envelope flap */
+.env-flap{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:56%;
+  background:linear-gradient(160deg,#dabb80,#c8a060);
+  clip-path:polygon(0 0,50% 80%,100% 0);
+  z-index:3;
+  transform-origin:top;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);
+}
+
+.envelope-wrap:hover .env-flap{transform:rotateX(-160deg)}
+
+/* Envelope triangles */
+.env-tri-left{
+  position:absolute;bottom:0;left:0;
+  width:52%;height:58%;
+  background:linear-gradient(120deg,#b89050,#a87838);
+  clip-path:polygon(0 0,100% 100%,0 100%);
+  z-index:1;
+}
+.env-tri-right{
+  position:absolute;bottom:0;right:0;
+  width:52%;height:58%;
+  background:linear-gradient(240deg,#b89050,#a87838);
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  z-index:1;
+}
+
+/* Card peeking */
+.env-card-peek{
+  position:absolute;
+  bottom:0;left:8%;right:8%;
+  height:40%;
+  background:var(--ivory);
+  border-radius:3px 3px 0 0;
+  z-index:2;
+  transition:transform .7s ease;
+  box-shadow:0 -4px 16px rgba(0,0,0,.15);
+}
+.envelope-wrap:hover .env-card-peek{transform:translateY(-20%)}
+
+/* Click hint */
+.env-hint{
+  margin-top:28px;
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,3vw,1.2rem);
+  color:rgba(255,255,255,.6);
+  text-align:center;
+  animation:hint-fade 2s ease-in-out infinite;
+}
+@keyframes hint-fade{0%,100%{opacity:.5}50%{opacity:1}}
+
+.env-sub{
+  font-family:var(--body);font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);
+  text-align:center;margin-top:6px;
+}
+
+/* ── MAIN INVITE ── */
+.invite{
+  position:relative;z-index:1;
+  max-width:720px;
+  margin:0 auto;
+  padding:0 20px 80px;
+}
+
+/* ── HERO ── */
+.invite-hero{
+  text-align:center;
+  padding:60px 20px 40px;
+  position:relative;
+}
+
+.invite-hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(201,148,58,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family:var(--deco);font-size:clamp(.7rem,1.8vw,.9rem);
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+  animation:fade-up .8s ease both;
+}
+
+/* Ornament line */
+.ornament{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:16px auto;
+  animation:fade-up .8s .1s ease both;
+}
+.orn-line{height:1px;width:60px;background:linear-gradient(to right,transparent,var(--gold))}
+.orn-line.r{background:linear-gradient(to left,transparent,var(--gold))}
+.orn-diamond{
+  width:7px;height:7px;background:var(--gold);
+  transform:rotate(45deg);
+}
+
+/* Names */
+.couple-names{
+  font-family:var(--hand);
+  font-size:clamp(3rem,12vw,6.5rem);
+  line-height:1;
+  color:var(--brown);
+  margin:8px 0 4px;
+  animation:fade-up .8s .15s ease both;
+}
+
+.names-amp{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.5rem,5vw,3rem);
+  color:var(--gold);
+  display:block;margin:4px 0;
+}
+
+.invite-tagline{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.25rem);
+  color:var(--muted);margin-top:12px;
+  animation:fade-up .8s .2s ease both;
+}
+
+/* Date strip */
+.date-strip{
+  background:var(--red);
+  color:var(--ivory);
+  padding:20px 32px;
+  text-align:center;
+  margin:32px 0;
+  position:relative;
+  animation:fade-up .8s .25s ease both;
+}
+
+.date-strip::before,.date-strip::after{
+  content:'✦';
+  position:absolute;top:50%;transform:translateY(-50%);
+  color:var(--gold3);font-size:14px;opacity:.6;
+}
+.date-strip::before{left:16px}
+.date-strip::after{right:16px}
+
+.date-day{
+  font-family:var(--deco);font-size:clamp(.7rem,2vw,.9rem);
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold3);margin-bottom:4px;
+}
+
+.date-main{
+  font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.2rem);
+  font-weight:700;letter-spacing:.04em;
+}
+
+.date-time{
+  font-family:var(--body);font-size:12px;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(250,246,239,.6);margin-top:4px;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap{
+  text-align:center;margin:0 0 40px;
+  animation:fade-up .8s .3s ease both;
+}
+
+.countdown-label{
+  font-family:var(--deco);font-size:10px;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+
+.countdown{
+  display:flex;align-items:center;justify-content:center;gap:0;
+}
+
+.cd-unit{
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 clamp(12px,3vw,24px);
+  position:relative;
+}
+.cd-unit+.cd-unit::before{
+  content:':';
+  position:absolute;left:-4px;top:4px;
+  font-family:var(--serif);font-size:clamp(1.2rem,3vw,2rem);
+  color:var(--gold);opacity:.4;
+}
+
+.cd-num{
+  font-family:var(--serif);font-size:clamp(2rem,8vw,4rem);
+  font-weight:700;line-height:1;color:var(--brown);
+  min-width:2ch;text-align:center;
+  transition:color .3s;
+}
+.cd-num.tick{color:var(--gold)}
+
+.cd-lbl{
+  font-family:var(--body);font-size:9px;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-top:4px;
+}
+
+/* ── SECTIONS ── */
+.invite-section{
+  padding:32px 28px;
+  border:1px solid var(--dim);
+  border-radius:8px;
+  margin-bottom:20px;
+  background:var(--ivory2);
+  animation:fade-up .8s ease both;
+}
+
+.sec-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+
+.sec-icon{font-size:20px}
+
+.sec-title{
+  font-family:var(--deco);font-size:clamp(.75rem,2vw,.95rem);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+
+/* Events grid */
+.events-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+@media(max-width:500px){.events-grid{grid-template-columns:1fr}}
+
+.event-card{
+  background:var(--ivory);
+  border:1px solid var(--dim);border-radius:6px;
+  padding:18px 16px;text-align:center;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.event-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,44,20,.1)}
+
+.event-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,var(--gold),var(--red));
+}
+
+.event-name{
+  font-family:var(--serif);font-weight:700;
+  font-size:1.1rem;color:var(--brown);margin-bottom:6px;
+}
+.event-date{
+  font-family:var(--hand);font-size:1rem;
+  color:var(--gold);margin-bottom:4px;
+}
+.event-time,.event-venue{
+  font-size:12px;color:var(--muted);line-height:1.6;
+}
+
+/* Venue */
+.venue-box{
+  display:flex;align-items:flex-start;gap:16px;
+}
+.venue-pin{
+  font-size:28px;flex-shrink:0;
+  animation:pin-bounce 2s ease-in-out infinite;
+}
+@keyframes pin-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+.venue-info{}
+.venue-name{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--brown);margin-bottom:4px}
+.venue-addr{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+
+.map-placeholder{
+  height:100px;
+  background:var(--ivory3);
+  border:1px solid var(--dim);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-style:italic;
+  color:var(--muted);font-size:13px;
+  cursor:pointer;transition:background .15s;
+}
+.map-placeholder:hover{background:var(--dim)}
+
+/* Dress code */
+.dresscode-swatches{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin-top:10px;
+}
+.ds{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.swatch{
+  width:40px;height:40px;border-radius:50%;
+  border:2px solid var(--dim);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);
+}
+.swatch-label{font-size:10px;color:var(--muted);letter-spacing:.04em}
+
+.dc-note{
+  font-family:var(--serif);font-style:italic;
+  font-size:14px;color:var(--muted);
+  margin-top:14px;line-height:1.65;
+}
+
+/* ── RSVP FORM ── */
+.rsvp-section{
+  background:var(--red);color:var(--ivory);
+  padding:36px 28px;border-radius:8px;
+  margin-bottom:20px;
+  animation:fade-up .8s ease both;
+}
+
+.rsvp-title{
+  font-family:var(--deco);font-size:clamp(.8rem,2vw,1rem);
+  letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold3);margin-bottom:6px;text-align:center;
+}
+
+.rsvp-sub{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.1rem,3vw,1.5rem);
+  color:rgba(250,246,239,.8);
+  text-align:center;margin-bottom:24px;
+}
+
+.form-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;
+}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+
+.form-field{
+  display:flex;flex-direction:column;gap:5px;
+}
+
+.form-field label{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(250,246,239,.5);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;
+  padding:10px 14px;
+  font-family:var(--body);font-size:13px;
+  color:var(--ivory);outline:none;
+  transition:border-color .2s,background .2s;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color:var(--gold3);background:rgba(255,255,255,.15);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder{color:rgba(250,246,239,.25)}
+.form-field select option{background:var(--red);color:var(--ivory)}
+.form-field textarea{resize:vertical;min-height:60px}
+
+.form-full{grid-column:1/-1}
+
+.rsvp-btn{
+  width:100%;margin-top:8px;
+  background:var(--gold);color:var(--brown);
+  font-family:var(--deco);font-size:12px;font-weight:700;
+  letter-spacing:.25em;text-transform:uppercase;
+  padding:14px;border:none;border-radius:6px;
+  cursor:pointer;transition:background .15s,transform .1s;
+  animation:btn-pulse 3s ease-in-out 2s infinite;
+}
+.rsvp-btn:hover{background:var(--gold2);transform:scale(1.01)}
+@keyframes btn-pulse{
+  0%,85%,100%{box-shadow:0 0 0 0 rgba(201,148,58,.4)}
+  92%{box-shadow:0 0 0 10px rgba(201,148,58,0)}
+}
+
+/* ── FOOTER / SHARE ── */
+.invite-footer{
+  text-align:center;padding:32px 20px 20px;
+  animation:fade-up .8s ease both;
+}
+
+.footer-quote{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  color:var(--muted);line-height:1.6;
+  max-width:400px;margin:0 auto 24px;
+}
+
+.share-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;
+}
+
+.share-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--body);font-size:12px;font-weight:500;
+  letter-spacing:.08em;padding:11px 22px;border-radius:50px;
+  cursor:pointer;text-decoration:none;transition:all .15s;border:none;
+}
+
+.wa-share{background:#25D366;color:#fff;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+.wa-share:hover{background:#20c75e;transform:translateY(-2px)}
+
+.copy-share{background:transparent;color:var(--muted);border:1px solid var(--dim)}
+.copy-share:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Floating message after RSVP */
+.rsvp-success{
+  display:none;
+  background:rgba(45,90,39,.15);
+  border:1px solid rgba(45,90,39,.3);
+  border-radius:6px;padding:14px 18px;
+  text-align:center;margin-top:12px;
+  font-family:var(--serif);font-style:italic;
+  color:var(--ivory);font-size:1rem;
+}
+.rsvp-success.show{display:block;animation:fade-up .5s ease}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--brown);color:var(--ivory);
+  font-family:var(--body);font-size:12px;
+  padding:10px 22px;border-radius:50px;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  z-index:999;white-space:nowrap;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<div class="petals" id="petals"></div>
+
+<!-- ENVELOPE SCREEN -->
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-wrap">
+    <div class="envelope">
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-tri-left"></div>
+        <div class="env-tri-right"></div>
+        <div class="env-card-peek"></div>
+        <div class="wax-seal">♥</div>
+      </div>
+    </div>
+  </div>
+  <div class="env-hint">Tap to open your invitation</div>
+  <div class="env-sub">♦ A special event awaits ♦</div>
+</div>
+
+<!-- MAIN INVITE -->
+<div class="invite">
+
+  <!-- HERO -->
+  <div class="invite-hero">
+    <div class="hero-eyebrow">Together with their families</div>
+    <div class="ornament">
+      <div class="orn-line"></div><div class="orn-diamond"></div><div class="orn-line r"></div>
+    </div>
+    <div class="couple-names">
+      <span id="name1">Aryan</span>
+      <span class="names-amp">&</span>
+      <span id="name2">Priya</span>
+    </div>
+    <div class="ornament">
+      <div class="orn-line"></div><div class="orn-diamond"></div><div class="orn-line r"></div>
+    </div>
+    <p class="invite-tagline">request the pleasure of your company<br>to celebrate their wedding</p>
+  </div>
+
+  <!-- DATE STRIP -->
+  <div class="date-strip">
+    <div class="date-day">Sunday</div>
+    <div class="date-main">15 December 2024</div>
+    <div class="date-time">Ceremony at 11:00 AM · Reception at 7:00 PM</div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-wrap">
+    <div class="countdown-label">Counting down the days</div>
+    <div class="countdown">
+      <div class="cd-unit"><div class="cd-num" id="cdays">00</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-unit"><div class="cd-num" id="chrs">00</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cmins">00</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-unit"><div class="cd-num" id="csecs">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="invite-section" style="animation-delay:.05s">
+    <div class="sec-head">
+      <span class="sec-icon">🪔</span>
+      <div class="sec-title">Celebrations</div>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-name">Mehendi & Sangeet</div>
+        <div class="event-date">14 December 2024</div>
+        <div class="event-time">6:00 PM onwards</div>
+        <div class="event-venue">Aryan's Residence, Koramangala</div>
+      </div>
+      <div class="event-card">
+        <div class="event-name">Haldi Ceremony</div>
+        <div class="event-date">15 December 2024</div>
+        <div class="event-time">8:00 AM</div>
+        <div class="event-venue">Priya's Residence, Indiranagar</div>
+      </div>
+      <div class="event-card">
+        <div class="event-name">Wedding Ceremony</div>
+        <div class="event-date">15 December 2024</div>
+        <div class="event-time">11:00 AM — 2:00 PM</div>
+        <div class="event-venue">Sri Venkateshwara Mantap</div>
+      </div>
+      <div class="event-card">
+        <div class="event-name">Grand Reception</div>
+        <div class="event-date">15 December 2024</div>
+        <div class="event-time">7:00 PM — 11:00 PM</div>
+        <div class="event-venue">The Leela Palace, Bengaluru</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENUE -->
+  <div class="invite-section" style="animation-delay:.1s">
+    <div class="sec-head">
+      <span class="sec-icon">📍</span>
+      <div class="sec-title">Venue</div>
+    </div>
+    <div class="venue-box">
+      <div class="venue-pin">🌺</div>
+      <div class="venue-info">
+        <div class="venue-name">The Leela Palace, Bengaluru</div>
+        <div class="venue-addr">23, Kodihalli, Old Airport Road<br>Bengaluru, Karnataka 560008<br>+91 80 2521 1234</div>
+        <div class="map-placeholder">📍 Tap to open in Google Maps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRESS CODE -->
+  <div class="invite-section" style="animation-delay:.15s">
+    <div class="sec-head">
+      <span class="sec-icon">✨</span>
+      <div class="sec-title">Dress Code</div>
+    </div>
+    <div class="dresscode-swatches">
+      <div class="ds"><div class="swatch" style="background:#8b1a1a"></div><div class="swatch-label">Deep Red</div></div>
+      <div class="ds"><div class="swatch" style="background:#c9943a"></div><div class="swatch-label">Marigold</div></div>
+      <div class="ds"><div class="swatch" style="background:#2d5a27"></div><div class="swatch-label">Forest</div></div>
+      <div class="ds"><div class="swatch" style="background:#4a2c80"></div><div class="swatch-label">Royal</div></div>
+      <div class="ds"><div class="swatch" style="background:#c07040"></div><div class="swatch-label">Rust</div></div>
+      <div class="ds"><div class="swatch" style="background:#d4a0c8"></div><div class="swatch-label">Blush</div></div>
+    </div>
+    <p class="dc-note">Traditional Indian attire is warmly encouraged. Think sarees, sherwanis, lehengas, and kurta sets. We would love to see the celebration filled with colour!</p>
+  </div>
+
+  <!-- RSVP -->
+  <div class="rsvp-section">
+    <div class="rsvp-title">RSVP</div>
+    <p class="rsvp-sub">Will you be joining us?</p>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" id="rsvpName" placeholder="Full name">
+      </div>
+      <div class="form-field">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="rsvpPhone" placeholder="+91 98765 43210">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Attending?</label>
+        <select id="rsvpAttend">
+          <option value="">Select</option>
+          <option value="yes">Yes, I'll be there! 🎉</option>
+          <option value="maybe">Maybe, I'll try</option>
+          <option value="no">Sorry, can't make it</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Number of Guests</label>
+        <select id="rsvpGuests">
+          <option value="1">Just me</option>
+          <option value="2">2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+          <option value="5+">5 or more</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field form-full">
+        <label>🎵 Song Request (we'll play it!)</label>
+        <input type="text" id="rsvpSong" placeholder="e.g. Tum Hi Ho, Galliyan, Kesariya...">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field form-full">
+        <label>Message for the couple (optional)</label>
+        <textarea id="rsvpMsg" placeholder="Share your wishes, blessings, or that embarrassing story..."></textarea>
+      </div>
+    </div>
+    <button class="rsvp-btn" id="rsvpBtn">✦ Send RSVP ✦</button>
+    <div class="rsvp-success" id="rsvpSuccess">
+      ♥ Thank you! We can't wait to celebrate with you. See you on the 15th! ♥
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="invite-footer">
+    <p class="footer-quote">"A wedding is a celebration of love, family, and the joy of new beginnings. We're so glad you're part of ours."</p>
+    <div class="share-row">
+      <a class="share-btn wa-share" id="waShare" href="#" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Share on WhatsApp
+      </a>
+      <button class="share-btn copy-share" id="copyLink">🔗 Copy Invite Link</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── PETALS ──
+const petalEmojis = ['🌸','🌺','🌼','✿','❀','🌹','🏵'];
+const petalsEl = document.getElementById('petals');
+for(let i=0;i<22;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.left = Math.random()*100+'%';
+  p.style.top = '-30px';
+  p.style.fontSize = (Math.random()*12+10)+'px';
+  p.style.animationDuration = (Math.random()*8+6)+'s';
+  p.style.animationDelay = (Math.random()*10)+'s';
+  p.style.opacity = '0';
+  petalsEl.appendChild(p);
+}
+
+// ── ENVELOPE OPEN ──
+document.getElementById('envelopeScreen').addEventListener('click', function(){
+  this.classList.add('open');
+  document.body.style.overflow = 'auto';
+});
+
+// ── COUNTDOWN ──
+const WEDDING = new Date('2024-12-15T11:00:00');
+function updateCountdown(){
+  const diff = WEDDING - Date.now();
+  if(diff <= 0){
+    ['cdays','chrs','cmins','csecs'].forEach(id=>document.getElementById(id).textContent='00');
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+
+  const prev = document.getElementById('csecs').textContent;
+  const newS = String(s).padStart(2,'0');
+  document.getElementById('cdays').textContent = String(d).padStart(2,'0');
+  document.getElementById('chrs').textContent  = String(h).padStart(2,'0');
+  document.getElementById('cmins').textContent = String(m).padStart(2,'0');
+  document.getElementById('csecs').textContent = newS;
+
+  if(prev !== newS){
+    const el = document.getElementById('csecs');
+    el.classList.add('tick');
+    setTimeout(()=>el.classList.remove('tick'),300);
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── RSVP ──
+document.getElementById('rsvpBtn').addEventListener('click',()=>{
+  const name = document.getElementById('rsvpName').value.trim();
+  const attend = document.getElementById('rsvpAttend').value;
+  if(!name){document.getElementById('rsvpName').focus();showToast('Please enter your name');return}
+  if(!attend){showToast('Please select if you are attending');return}
+  const song = document.getElementById('rsvpSong').value.trim();
+  const msg  = document.getElementById('rsvpMsg').value.trim();
+  const guests = document.getElementById('rsvpGuests').value;
+
+  // Build WhatsApp message
+  const text = `*RSVP — Aryan & Priya Wedding*\n\nName: ${name}\nAttending: ${attend === 'yes' ? 'Yes! 🎉' : attend === 'maybe' ? 'Maybe' : 'Cannot attend'}\nGuests: ${guests}\n${song?'Song Request: '+song+'\n':''}${msg?'Message: '+msg:''}`;
+  window.open(`https://wa.me/919876543210?text=${encodeURIComponent(text)}`, '_blank');
+
+  document.getElementById('rsvpSuccess').classList.add('show');
+  document.getElementById('rsvpBtn').textContent = '✓ RSVP Sent!';
+  document.getElementById('rsvpBtn').style.background = 'var(--green)';
+});
+
+// ── SHARE ──
+document.getElementById('waShare').addEventListener('click', e=>{
+  e.preventDefault();
+  const text = `You're invited to the wedding of *Aryan & Priya* 💍\n\n📅 15 December 2024\n📍 The Leela Palace, Bengaluru\n\nView the full invitation: ${location.href}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+});
+
+document.getElementById('copyLink').addEventListener('click',()=>{
+  navigator.clipboard?.writeText(location.href).then(()=>showToast('Invite link copied ✓'));
+});
+
+// ── MAP ──
+document.querySelector('.map-placeholder').addEventListener('click',()=>{
+  window.open('https://maps.google.com/?q=The+Leela+Palace+Bengaluru','_blank');
+});
+
+// ── TOAST ──
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Scroll reveal
+const revEls = document.querySelectorAll('.invite-section,.rsvp-section,.invite-footer,.countdown-wrap,.date-strip');
+const ro = new IntersectionObserver(en=>{
+  en.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';ro.unobserve(e.target)}});
+},{threshold:.1});
+revEls.forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .7s ease,transform .7s ease';ro.observe(el)});
+</script>
+</body>
+</html>
